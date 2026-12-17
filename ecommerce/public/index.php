@@ -7,7 +7,7 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
 require __DIR__ . '/../app/controllers/LayoutController.php';
-
+require __DIR__ . '/../app/models/categorie.php';
 Flight::route('/', function () {
     LayoutController::page('home', ['titre' => 'Accueil']);
 });

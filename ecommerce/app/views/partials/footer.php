@@ -11,9 +11,9 @@
 
     <div class="pied-colonne">
       <span class="pied-titre">Boutique</span>
-      <a href="/categorie/1" class="pied-lien">Femmes</a>
-      <a href="/categorie/2" class="pied-lien">Hommes</a>
-      <a href="/categorie/3" class="pied-lien">Enfants</a>
+      <?php foreach ($categories as $c): ?>
+        <a href="/categorie/<?= $c['id'] ?>" class="pied-lien"><?= htmlspecialchars($c['nom']) ?></a>
+      <?php endforeach; ?>
       <a href="/produits" class="pied-lien">Tous les produits</a>
     </div>
 

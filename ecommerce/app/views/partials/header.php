@@ -7,9 +7,9 @@
 
   <nav class="menu">
     <a href="/" class="menu-lien">Accueil</a>
-    <a href="/categorie/1" class="menu-lien">Femmes</a>
-    <a href="/categorie/2" class="menu-lien">Hommes</a>
-    <a href="/categorie/3" class="menu-lien">Enfants</a>
+    <?php foreach ($categories as $c): ?>
+      <a href="/categorie/<?= $c['id'] ?>" class="menu-lien"><?= htmlspecialchars($c['nom']) ?></a>
+    <?php endforeach; ?>
     <a href="/produits" class="menu-lien">Produits</a>
     <a href="#contact" class="menu-lien">Contact</a>
   </nav>
