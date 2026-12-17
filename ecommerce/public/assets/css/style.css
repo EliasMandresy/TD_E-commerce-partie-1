@@ -887,3 +887,17 @@ a.lien-tous {
   font-family: 'Fraunces',Georgia,serif;
   font-size: 22px;
 }
+
+/* public/assets/css/style.css */
+:root {
+  --fond: #F5EFE6;   --texte: #1F1B16;   --accent: #B4472B;
+  --olive: #4F5B3A; --texte-2: #4A433A; --discret: #6B6358;
+  --titre: 'Fraunces', Georgia, serif;
+}
+body { margin: 0; background: var(--fond); color: var(--texte);
+       font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.bouton { display: inline-block; border-radius: 999px; padding: 16px 32px;
+          font-weight: 700; background: var(--accent); color: #fff; }
