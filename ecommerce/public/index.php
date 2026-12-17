@@ -38,4 +38,16 @@ Flight::route('/categorie/@id:[0-9]+', function ($id) {
         'active' => (int) $id,
     ]);
 });
+Flight::route('/produit/@id:[0-9]+', function ($id) {
+    $produit = fiche_produit((int) $id);
+    if (!$produit) {
+        Flight::notFound();
+        return;
+    }
+    LayoutController::page('fiche', [
+        'titre' => $produit['nom'],
+        'produit' => $produit,
+        'autres' => produits_similaires((int) $id, (int) $produit['categorie_id'], 3),
+    ]);
+});
 Flight::start();
