@@ -23,3 +23,26 @@
     <?php endforeach; ?>
   </div>
 </section>
+<section class="nouveautes" id="nouveautes">
+  <h2 class="nouveautes-titre">Les nouveautés</h2>
+
+  <?php foreach ($categories as $c): ?>
+    <?php if (empty($nouveautes[$c['id']])) continue; ?>
+    <div class="rayon">
+      <div>
+        <h3 class="rayon-titre"><?= htmlspecialchars($c['nom']) ?></h3>
+        <p class="rayon-desc"><?= htmlspecialchars($c['description']) ?></p>
+        <a href="/categorie/<?= $c['id'] ?>" class="tout-voir">Tout voir</a>
+      </div>
+      <?php foreach ($nouveautes[$c['id']] as $p): ?>
+        <a href="/produit/<?= $p['id'] ?>" class="produit">
+          <img class="produit-img" src="/<?= htmlspecialchars($p['photo']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>">
+          <span class="produit-ligne">
+            <span class="produit-nom"><?= htmlspecialchars($p['nom']) ?></span>
+            <span class="produit-prix">$<?= number_format($p['prix'], 2, '.', '') ?></span>
+          </span>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  <?php endforeach; ?>
+</section>
